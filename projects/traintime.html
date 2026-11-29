@@ -4,29 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Traintime · Christopher Yarbro</title>
-  <meta name="description" content="Traintime: live train arrivals from GTFS-Realtime feeds, in Rust.">
+  <meta name="description" content="Traintime: live train arrivals from GTFS-Realtime feeds for an LED sign, in Rust, with a no_std wire protocol shared with the Pico 2.">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <main>
   <a class="back" href="/">← Christopher Yarbro</a>
   <h1>Traintime</h1>
-  <p class="lead">Live train arrivals for a display on my wall, built to learn Rust properly.</p>
-  <div class="meta"><span>Rust · tokio</span><span>In progress</span><span><a href="https://github.com/yarbschris/Traintime">Source</a></span></div>
+  <p class="lead">Live train arrivals for an LED sign on my wall, built to learn Rust properly.</p>
+  <div class="meta"><span>Rust · tokio · no_std</span><span>In progress</span><span><a href="https://github.com/yarbschris/Traintime">Source</a></span></div>
 
   <h2>What it does</h2>
-  <p>Pick a transit system and a station. Traintime downloads the system's static GTFS schedule, polls its GTFS-Realtime feeds, and emits a stream of compact arrival packets: line, destination, minutes until arrival, and delay. Systems are defined in YAML, and NYC Subway, MBTA, and Metro-North are configured today.</p>
+  <p>Pick a transit system and a station. Traintime downloads the system's static GTFS schedule, polls its GTFS-Realtime feeds, and keeps a short, sorted list of upcoming arrivals: route, destination, minutes away, and delay. Systems are defined in YAML, and NYC Subway, MBTA, and Metro-North are configured today.</p>
+  <p>The end goal is a 64×32 HUB75 LED matrix, readable from across the room, driven by a Raspberry Pi Zero 2 W that runs unattended. While the Pi is out of stock, the plan is to run the server on a laptop and send frames over UART to a Raspberry Pi Pico 2 (RP2350), which will draw the sign. For now, a terminal UI built with ratatui lets you pick a system and station and watch the arrivals board update.</p>
 
-  <h2>Design</h2>
+  <h2>Server design</h2>
   <ul>
-    <li><strong>One station, many stop IDs.</strong> Transit agencies often split one physical station into several stop IDs, by platform or by line. Traintime groups them with a disjoint-set built from transfer and name data, so picking "Times Sq" covers every platform.</li>
-    <li><strong>Filtering early.</strong> Irrelevant transfers are dropped before they're loaded into memory. Canceled trips, skipped stops, and trains terminating at your station never become packets.</li>
-    <li><strong>No panics.</strong> Outside tests, Clippy denies <code>unwrap</code>, <code>expect</code>, and <code>panic!</code>.</li>
-    <li><strong>Workspace layout.</strong> A library crate holds the server logic and a thin CLI crate sits on top. Integration tests run against recorded feed data, and CI builds, lints, and tests every push.</li>
+    <li>Transit agencies often split one physical station into several stop IDs, by platform or by line. Traintime groups them with a disjoint-set built from transfer and name data, so picking "Times Sq" covers every platform.</li>
+    <li>Irrelevant transfers are dropped before they're loaded into memory. Canceled trips, skipped stops, and trains terminating at your station never become arrivals.</li>
+    <li>The Pi Zero 2 W has 512 MB of RAM, so memory use matters more than throughput.</li>
+    <li>Network failures and bad feed data are logged and retried, and the server keeps running. Outside tests, Clippy denies <code>unwrap</code>, <code>expect</code>, and <code>panic!</code>.</li>
   </ul>
 
+  <h2>Wire protocol</h2>
+  <p>A <code>protocol</code> crate defines what goes over the serial link to the sign. It's <code>no_std</code> and uses no heap, so the server and the Pico 2 run the same code. Each frame carries one whole screen: either a status (waiting for a selection, loading, a network or config error) or up to 8 arrivals.</p>
+<pre><code>frame:    [version: 1][postcard(display)][CRC-32: 4]
+on wire:  00, COBS(frame), 00</code></pre>
+  <ul>
+    <li>COBS encoding removes every <code>00</code> byte from the frame, so <code>00</code> only ever marks a frame boundary. A receiver that joins mid-stream or drops bytes picks up again at the next <code>00</code>. The leading <code>00</code> flushes any noise the line picked up while idle.</li>
+    <li>A CRC-32 covers the version byte and the payload, so a damaged frame gets dropped before it's drawn.</li>
+    <li>Every frame is the whole screen, so nothing is resent. The next good frame replaces a lost one. The largest frame is 676 bytes, which takes 58.7 ms at 115200 baud.</li>
+    <li>On the receiving side, an accumulator takes bytes in whatever chunks the UART delivers and hands back each decoded screen. It never reads the UART itself, so it's tested on the host with plain byte slices.</li>
+  </ul>
+  <p>I wrote COBS, the CRC, and the framing from scratch, and the payload is serialized with <code>postcard</code>. The protocol is built and tested, but the server doesn't send frames over a serial link yet. That's the next piece.</p>
+
+  <h2>Workspace and CI</h2>
+  <p>A Cargo workspace with three crates: the server library, the terminal UI, and the shared protocol. Integration tests run against recorded feed data. CI pins the toolchain and fails on any formatting, Clippy, compiler, or rustdoc warning. A separate job builds <code>protocol</code> for the RP2350 (<code>thumbv8m.main-none-eabihf</code>) to prove it still needs no standard library.</p>
+
   <h2>Next</h2>
-  <p>Moving the display onto a microcontroller. The packet type moves into a shared <code>no_std</code> crate used by both the server and the firmware, and the firmware gets its own SPI display driver.</p>
+  <p>Server features are frozen until the sign is on the wall. The rest of the display side, in order:</p>
+  <ol>
+    <li>Display layout as a host-tested <code>no_std</code> crate</li>
+    <li>A serial sink in the server, plus a host tool that plays the part of the Pico</li>
+    <li>Pico 2 firmware: UART receive, decode, layout</li>
+    <li>A hand-written SPI display driver</li>
+    <li>A HUB75 driver using the RP2350's PIO blocks and DMA</li>
+  </ol>
   <!-- TODO: photo of the display once it's running -->
 
   <footer><a href="/">← Back</a></footer>

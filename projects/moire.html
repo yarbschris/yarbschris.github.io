@@ -82,12 +82,12 @@
   <h2>What I built</h2>
   <p>I wrote most of the firmware. Most of the work was turning a general-purpose mesh messenger into something that could sleep in the mud for months.</p>
   <ul>
-    <li><strong>Sleep scheduling over the mesh.</strong> The gateway broadcasts the sleep interval, so the schedule can change in the field without touching a node. Nodes wake, take a reading, transmit, stay awake briefly to relay, and go back to sleep.</li>
-    <li><strong>Collision avoidance.</strong> Nodes woken by the same broadcast all wanted to transmit at once. Each node now waits a random 0–3 seconds before sending.</li>
-    <li><strong>Range tuning.</strong> Tested LoRa presets (Long Slow, then Long Moderate) and raised the hop limit to reach nodes deep in the forest.</li>
-    <li><strong>Power.</strong> Stripped unused Meshtastic modules from sensor-node builds, turned off the heartbeat LED, and report battery percentage over the mesh.</li>
-    <li><strong>Hardware pulse counting.</strong> The moisture probe outputs a frequency. I built a counter from nRF52 peripherals that measures it with zero CPU involvement, later open-sourced as <a href="/projects/nrf-pcnt.html">nrf_pcnt</a>.</li>
-    <li><strong>Separate builds per role:</strong> sensor node, router, and gateway.</li>
+    <li>The gateway broadcasts the sleep interval over the mesh, so the schedule can change in the field without touching a node. Nodes wake, take a reading, transmit, stay awake briefly to relay, and go back to sleep.</li>
+    <li>Nodes woken by the same broadcast all wanted to transmit at once, so each node now waits a random 0–3 seconds before sending.</li>
+    <li>I tested LoRa presets (Long Slow, then Long Moderate) and raised the hop limit to reach nodes deep in the forest.</li>
+    <li>To save power, I stripped unused Meshtastic modules from sensor-node builds and turned off the heartbeat LED. Nodes report their battery percentage over the mesh.</li>
+    <li>The moisture probe outputs a frequency. I built a counter from nRF52 peripherals that measures it with zero CPU involvement, later open-sourced as <a href="/projects/nrf-pcnt.html">nrf_pcnt</a>.</li>
+    <li>Sensor nodes, routers, and the gateway each have their own build.</li>
   </ul>
 
   <h2>Results</h2>

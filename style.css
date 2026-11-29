@@ -44,10 +44,10 @@ a:hover { text-decoration-thickness: 2px; }
 
 h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 0.75rem; font-weight: 700; }
 h2 { font-size: 1.35rem; line-height: 1.25; margin: 2.5rem 0 0.75rem; font-weight: 700; }
-h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; font-style: italic; font-weight: 600; }
+h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; font-weight: 600; }
 
 p, ul, ol { margin: 0 0 1rem; }
-li { margin-bottom: 0.3rem; }
+li { margin-bottom: 0.25rem; }
 
 .lead { font-size: 1.1rem; margin-bottom: 1rem; }
 
@@ -64,21 +64,21 @@ li { margin-bottom: 0.3rem; }
 .projects a.title { font-weight: 700; }
 .projects .tags { display: inline; font: 0.8rem/1.5 var(--mono); color: var(--muted); }
 .projects .tags::before { content: " — "; }
-.projects p { margin: 0.2rem 0 0; }
+.projects p { margin: 0.25rem 0 0; }
 .projects li::after { content: ""; display: block; clear: both; }
 .projects .thumb { float: right; margin: 4px 0 8px 16px; }
 .projects .thumb img { display: block; width: 96px; height: 96px; border: 1px solid var(--rule); }
 
-/* Numbers at a glance: a plain list, not a dashboard */
+/* Numbers at a glance, as a plain list */
 .facts { margin: 0 0 1.5rem; padding-left: 1.25rem; }
-.facts div { display: list-item; margin-bottom: 0.2rem; }
+.facts div { display: list-item; margin-bottom: 0.25rem; }
 .facts strong { margin-right: 0.3em; }
 
 code { font: 0.85em var(--mono); background: var(--code-bg); padding: 0.05em 0.25em; }
 pre {
   font: 0.82rem/1.5 var(--mono);
   background: var(--code-bg);
-  padding: 0.9rem 1rem;
+  padding: 1rem;
   overflow-x: auto;
   margin: 0 0 1.25rem;
 }
