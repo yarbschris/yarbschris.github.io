@@ -4,30 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moire · Christopher Yarbro</title>
-  <meta name="description" content="Moire: a low-cost LoRa soil-moisture sensor network deployed in Ecuador.">
+  <meta name="description" content="Moire: a low-cost LoRa soil-moisture sensor network in use at a reforestation reserve in Ecuador.">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <main>
   <a class="back" href="/">← Christopher Yarbro</a>
   <h1>Moire</h1>
-  <p class="lead">A low-cost soil-moisture sensor network for reforestation research, running on a LoRa mesh in the Ecuadorian Andes.</p>
-  <div class="meta"><span>Senior capstone, Tulane 2025–26</span><span>Firmware, with Lakeland Galinson and Joshua Allison</span><span><a href="https://github.com/moire-cs/firmware">Source</a></span><span><a href="/img/moire-poster.jpg">Poster</a></span></div>
+  <p class="lead">A low-cost soil-moisture sensor network for reforestation research, in use by researchers at FCAT in the Ecuadorian Andes.</p>
+  <div class="meta"><span>Senior capstone, Tulane 2025–26</span><span>In use at FCAT since June 2026</span><span>Firmware, with Lakeland Galinson and Joshua Allison</span><span><a href="https://github.com/moire-cs/firmware">Source</a></span><span><a href="/img/moire-poster.jpg">Poster</a></span><span><a href="https://sse.tulane.edu/new-orleans-rainforest-tulane-students-build-scalable-environmental-sensor-network">Tulane news story</a></span></div>
 
   <div class="facts">
     <div><strong>25</strong>nodes deployed</div>
-    <div><strong>6 months</strong>longest unattended run</div>
+    <div><strong>$35</strong>per node</div>
+    <div><strong>5 months</strong>longest unattended run</div>
     <div><strong>$3,000</strong>URAF research grant</div>
     <div><strong>Best Project</strong>2026 SSE Expo</div>
   </div>
 
   <figure>
-    <img src="/img/node.jpg" alt="A white 3D-printed Moire sensor node with an antenna, sitting in leaf litter next to its soil-moisture probe" width="1100" height="940">
-    <figcaption>A Moire node (without solar panel): 3D-printed enclosure, LoRa antenna, next to a bare node.</figcaption>
+    <img src="/img/node.jpg" alt="A white 3D-printed Moire sensor node with an antenna, sitting in leaf litter next to a bare circuit board in a plastic bag" width="1100" height="940">
+    <figcaption>An enclosed node, minus its solar panel, next to a bare one.</figcaption>
   </figure>
 
   <h2>The problem</h2>
-  <p>Researchers at the <a href="https://www.fcat-ecuador.org/">FCAT</a> reserve in Ecuador (Fundación para la Conservación de los Andes Tropicales) want to know which conditions help reforested seedlings survive. That needs soil-moisture, temperature, humidity, and light readings from many points across steep, forested terrain with no cell coverage and no power, on a student budget. Today that data is collected by hand, daily.</p>
+  <p>Researchers at the <a href="https://www.fcat-ecuador.org/">FCAT</a> reserve in Ecuador (Fundación para la Conservación de los Andes Tropicales) want to know which conditions help reforested seedlings survive. That needs soil-moisture, temperature, humidity, and light readings from many points across steep, forested terrain with no cell coverage and no power, on a student budget. Before Moire, that data was collected by hand, daily.</p>
   <figure>
     <img src="/img/fcat-team.jpg" alt="Five people in boots standing in a reforestation plot at the FCAT reserve in Ecuador" width="1400" height="788" loading="lazy">
     <figcaption>At the FCAT reforestation site in Ecuador.</figcaption>
@@ -91,13 +92,13 @@
   </ul>
 
   <h2>Results</h2>
-  <p>Before Ecuador, the system ran in a deployment with the City of New Orleans at city-maintained cemeteries. We then deployed 25 nodes at FCAT. The longest-running nodes operated for six months without maintenance, sending real-time environmental data to researchers.</p>
+  <p>Before Ecuador, the system ran in a deployment with the City of New Orleans at city-maintained cemeteries. We then deployed 25 nodes at FCAT. The longest-running nodes operated for five months without maintenance, sending real-time environmental data to researchers.</p>
   <!-- TODO: what caused the early failures, and what the next revision changes -->
   <figure>
     <img src="/img/temperature.jpg" alt="Line chart of one node's temperature from October 1 to October 25, 2026, showing a daily cycle between about 22 and 38 degrees Celsius" width="1400" height="801" loading="lazy">
     <figcaption>One FCAT node's temperature through October 2026, reported for weeks without anyone visiting it.</figcaption>
   </figure>
-  <p>A new student team is continuing the project in 2026–27, and I'm advising them.</p>
+  <p>As of November 2026, nearly six months after deployment, FCAT researchers still use Moire to monitor their reforestation plots. When nodes went down, FCAT staff brought them back up using documentation I wrote. A new student team is continuing the project in 2026–27, and I'm advising them.</p>
 
   <footer><a href="/">← Back</a></footer>
 </main>
